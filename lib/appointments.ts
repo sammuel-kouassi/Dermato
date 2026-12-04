@@ -122,16 +122,17 @@ export async function getAppointmentById(id: string) {
   return rows[0] as (AdminAppointment & { callRoomUrl: string | null }) | undefined;
 }
 
+// $2 est converti en text partout : sans cela, Postgres refuse la requête (« inconsistent types deduced for parameter $2 »).
 export async function updateAppointmentStatus(id: string, status: AppointmentStatus) {
   const sql = getSql();
   const rows = await sql.query(
     `
       UPDATE appointments SET
-        status = $2,
+        status = $2::text,
         updated_at = NOW(),
-        confirmed_at = CASE WHEN $2 = 'confirmed' THEN NOW() ELSE confirmed_at END,
-        cancelled_at = CASE WHEN $2 = 'cancelled' THEN NOW() ELSE NULL END,
-        cancelled_by = CASE WHEN $2 = 'cancelled' THEN 'cabinet' ELSE NULL END
+        confirmed_at = CASE WHEN $2::text = 'confirmed' THEN NOW() ELSE confirmed_at END,
+        cancelled_at = CASE WHEN $2::text = 'cancelled' THEN NOW() ELSE NULL END,
+        cancelled_by = CASE WHEN $2::text = 'cancelled' THEN 'cabinet' ELSE NULL END
       WHERE id = $1::uuid
       RETURNING ${adminColumns}
     `,
