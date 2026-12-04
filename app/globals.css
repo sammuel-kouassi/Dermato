@@ -3362,3 +3362,5 @@ button.text-link {
 .recap-edit { padding: 0; border: 0; color: var(--pine); background: none; font: inherit; font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .booking-success-actions .button-secondary { color: var(--pine); }
 .booking-details .form-row { align-items: start; }
+.daily-call-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.daily-call-error p { margin: 0; }
